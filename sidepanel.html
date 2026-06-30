@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>操作手册助手</title>
+  <link rel="stylesheet" href="sidepanel.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="header-top">
+        <div class="header-title">
+          <h1>操作手册助手</h1>
+          <p class="subtitle">告别截图、批注式编写操作手册，录制真实操作生成操作手册</p>
+        </div>
+        <div class="header-actions">
+          <button id="settingsBtn" class="settings-btn" title="设置">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 15a3 3 0 100-6 3 3 0 000 6z"/>
+              <path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 11-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 11-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 11-2.83-2.83l.06-.06a1.65 1.65 0 00.33-1.82 1.65 1.65 0 00-1.51-1H3a2 2 0 110-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 112.83-2.83l.06.06a1.65 1.65 0 001.82.33H9a1.65 1.65 0 001-1.51V3a2 2 0 114 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 112.83 2.83l-.06.06a1.65 1.65 0 00-.33 1.82V9a1.65 1.65 0 001.51 1H21a2 2 0 110 4h-.09a1.65 1.65 0 00-1.51 1z"/>
+            </svg>
+          </button>
+          <div id="settingsDropdown" class="settings-dropdown hidden">
+            <button class="dropdown-item" data-action="openWebdavSettings">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M18 10h-1.26A8 8 0 109 20h9a5 5 0 000-10z"/>
+              </svg>
+              <span>WebDAV 设置</span>
+            </button>
+            <button class="dropdown-item" data-action="openWebdavUpload">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M17 8l-5-5-5 5M12 3v12"/>
+              </svg>
+              <span>上传记录</span>
+            </button>
+            <button class="dropdown-item" data-action="openWebdavDownload">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4M7 10l5 5 5-5M12 15V3"/>
+              </svg>
+              <span>下载记录</span>
+            </button>
+            <div class="dropdown-divider"></div>
+            <button class="dropdown-item" data-action="openScreenshotSettings">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M23 19a2 2 0 01-2 2H3a2 2 0 01-2-2V8a2 2 0 012-2h4l2-3h6l2 3h4a2 2 0 012 2z"/>
+                <circle cx="12" cy="13" r="4"/>
+              </svg>
+              <span>截图设置</span>
+            </button>
+            <button class="dropdown-item" data-action="openExportSettings">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/>
+                <polyline points="14 2 14 8 20 8"/>
+                <line x1="16" y1="13" x2="8" y2="13"/>
+                <line x1="16" y1="17" x2="8" y2="17"/>
+                <polyline points="10 9 9 9 8 9"/>
+              </svg>
+              <span>导出配置</span>
+            </button>
+            <button class="dropdown-item dropdown-item-danger" data-action="clearLocalCache">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M3 6h18M8 6V4a2 2 0 012-2h4a2 2 0 012 2v2m3 0v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6h14zM10 11v6M14 11v6"/>
+              </svg>
+              <span>清除本地缓存</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <div class="tabs-bar">
+      <select id="tabsSelect" class="tabs-select"></select>
+      <button id="addTabBtn" class="add-tab-btn" title="新建选项卡">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 5v14M5 12h14"/>
+        </svg>
+      </button>
+      <button id="editTabBtn" class="edit-tab-btn" title="编辑当前选项卡名称">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M12 20h9"/>
+          <path d="M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/>
+        </svg>
+      </button>
+      <button id="deleteTabBtn" class="delete-tab-btn" title="删除当前选项卡">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M3 6h18M8 6V4a2 2 0 012-2h4a2 2 0 012 2v2m3 0v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6h14zM10 11v6M14 11v6"/>
+        </svg>
+      </button>
+    </div>
+
+    <div class="main-content">
+      <div class="groups-panel">
+        <div class="groups-header">
+          <span>分组</span>
+          <button id="addGroupBtn" class="add-group-btn" title="新建分组">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 5v14M5 12h14"/>
+            </svg>
+          </button>
+        </div>
+        <div id="groupsList" class="groups-list"></div>
+      </div>
+
+      <div class="steps-panel">
+        <div class="controls">
+          <button id="startBtn" class="btn btn-primary">开始录制</button>
+          <button id="stopBtn" class="btn btn-secondary" disabled>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="6" y="6" width="12" height="12" rx="2"/>
+            </svg>
+            停止录制
+          </button>
+        </div>
+
+        <div class="step-count">
+          <span id="countDisplay">共 0 个步骤</span>
+          <button id="clearBtn" class="btn-clear-steps" title="清空当前分组步骤">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M3 6h18M8 6V4a2 2 0 012-2h4a2 2 0 012 2v2m3 0v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6h14zM10 11v6M14 11v6"/>
+            </svg>
+            清空步骤
+          </button>
+        </div>
+
+        <div id="stepsContainer" class="steps-container">
+          <div class="empty-state">
+            <p>暂无操作记录</p>
+            <p class="hint">选择一个分组，点击"开始录制"后在页面上进行操作</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <footer>
+      <button id="exportBtn" class="btn btn-success">导出Word</button>
+    </footer>
+  </div>
+
+  <div id="modalOverlay" class="modal-overlay hidden">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="modalTitle">提示</h3>
+        <button class="modal-close" data-action="closeModal">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M18 6L6 18M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+      <div class="modal-footer" id="modalFooter"></div>
+    </div>
+  </div>
+
+  <script src="lib/html-docx.min.js"></script>
+  <script src="sidepanel.js"></script>
+</body>
+</html>
